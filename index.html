@@ -17,13 +17,9 @@
 </head>
 
 <body>
-  <!-- SVG filter that roughens edges so shapes look hand painted -->
+  <!-- shared SVG defs: "rough2" roughens edges so strokes look hand painted; gradients are used by strokes -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="4" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
-      </filter>
       <filter id="rough2" x="-10%" y="-30%" width="120%" height="160%">
         <feTurbulence type="fractalNoise" baseFrequency="0.05 0.12" numOctaves="2" seed="11" result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
@@ -32,19 +28,12 @@
         <stop offset="0" stop-color="#a78bfa" />
         <stop offset="1" stop-color="#7aa7ff" />
       </linearGradient>
-      <linearGradient id="gHeart" x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stop-color="#ff7ab8" />
-        <stop offset="1" stop-color="#8b5cf6" />
-      </linearGradient>
       <linearGradient id="gPK" x1="0" x2="1">
         <stop offset="0" stop-color="#ff9ccf" />
         <stop offset="1" stop-color="#c9a4ff" />
       </linearGradient>
     </defs>
   </svg>
-
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
 
   <header class="nav">
     <a href="#/" class="logo" id="nav-logo">manda<span>.</span></a>
