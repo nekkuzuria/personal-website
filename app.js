@@ -1018,7 +1018,7 @@ let latestNavigation = 0;
 async function route() {
   const navigation = ++latestNavigation;
   const [, page, arg] = (location.hash || '#/').slice(1).split('/');
-  const name = Object.hasOwn(routes, page) ? page : 'home';
+  const name = Object.prototype.hasOwnProperty.call(routes, page) ? page : 'home';
   const { html, nav = name, bind } = await routes[name](arg);
   if (navigation !== latestNavigation) return; // a newer navigation won
   app.innerHTML = html;
